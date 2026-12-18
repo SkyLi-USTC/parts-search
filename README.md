@@ -1,26 +1,25 @@
 # parts-search · 材料选型助手
 
-在 Windows 上用 Codex 搜索零部件、核对商品参数，按需获取图纸和 CAD 模型。助手通过本机 MCP 服务和 Edge 扩展，在日常使用的浏览器里读取商城页面。常规搜索在后台进行，不占用鼠标或键盘。
+让智能体在你常用的 Edge 浏览器里搜索零部件、核对价格和技术参数，按需获取图纸与 CAD 模型。常规检索在后台完成，不占用鼠标或键盘。
 
-**[下载安装包](https://github.com/SkyLi-USTC/parts-search/releases/latest) · [安装指南](安装指南.html) · [反馈问题](https://github.com/SkyLi-USTC/parts-search/issues)**
+本项目提供本地 MCP 服务、Edge 扩展和选型技能。支持通过标准 `stdio` 接口连接同一台 Windows 电脑上的 MCP 客户端。
+
+**[下载安装包](https://github.com/SkyLi-USTC/parts-search/releases/latest) · [安装与接入指南](docs/installation.md) · [反馈问题](https://github.com/SkyLi-USTC/parts-search/issues)**
 
 ## 可以怎么用
 
-| 任务 | 发给 Codex 的示例 |
+| 任务 | 给智能体的示例指令 |
 | --- | --- |
 | 按型号选型 | 在嘉立创 FA 找欧标 2020 铝型材，核对槽宽和截面，给出型号和官方图纸。 |
 | 核对参数 | 找一台 24 V 直流输入、4 到 6 口的千兆 PoE 交换机。区分供电口和上联口，标出输入电压的依据。 |
 | 寻找加工厂 | 在淘宝和 1688 找一家能按图切割、钢化和镀膜的玻璃厂，区分商品标价和打样报价。 |
 | 下载模型 | 在米思米确认 HFS5-2020-1000 的完整型号，下载 STEP 并核对长度。 |
 
-## 安装
+## 快速开始
 
-需要 Windows 10 或 11、Microsoft Edge、[Node.js](https://nodejs.org/) 20 或更高版本、能运行 `codex.exe mcp` 的 Codex，以及 Windows 自带的 .NET Framework 编译器。发布包已带运行依赖，无需运行 `npm install`。
-
-1. 在 [Releases](https://github.com/SkyLi-USTC/parts-search/releases/latest) 选择 `parts-search-v版本号.zip`，完整解压，双击 `Install.cmd`。安装器校验文件，安装技能和 MCP，并为当前 Windows 用户编译和注册本机通信程序。
-2. 在常用的 Edge 配置文件中打开 `edge://extensions/`，开启开发人员模式，选择“加载解压缩的扩展”。选择安装器打印的目录，确保其中有 `manifest.json`。新安装通常位于 `%LOCALAPPDATA%\CodexTools\parts-search\assets\edge-extension`。
-3. 固定扩展，运行 `Check.cmd`。确认技能、MCP 和扩展版本一致，再新建 Codex 会话。`ON` 表示本机通信已连接。各站登录状态需单独查看。
-4. 打开扩展，按需设置品类和渠道顺序。保留解压文件夹，可在本地打开 `安装指南.html` 查看升级、排错和卸载说明。
+1. **首次安装**　查看[安装要求](docs/installation.md#首次安装)，从 [Releases](https://github.com/SkyLi-USTC/parts-search/releases/latest) 下载并解压安装包。运行 `Install.cmd`，按提示在 Edge 加载扩展。当前安装器有额外的命令行依赖。
+2. **接入智能体**　如果已完成本机安装，可直接在其他支持本地 `stdio` 的客户端中添加 `parts-search`。启动命令为 `node`，参数为 `scripts/server.mjs` 的绝对路径。参见[配置示例](docs/installation.md#接入本地-mcp-客户端)。
+3. **验证连接**　让智能体调用 `check_parts_edge`。确认服务连通后，在扩展面板中设置渠道顺序，按需检查各站登录状态。
 
 ## 站点和优先级
 
@@ -41,7 +40,7 @@
 ## 使用边界
 
 - 扩展通过 `scripting` 与 `nativeMessaging` 工作。网站范围见 [扩展权限清单](assets/edge-extension/manifest.json)。它优先复用匹配页面，必要时新建后台标签页。登录、验证码和安全验证需要由用户完成。
-- 搜索词会发送给目标商城，提取的商品信息会返回 Codex。请避免在关键词里填写客户名称、内部项目代号或其他敏感信息。扩展不导出 Cookie、浏览器登录档案或密码。本机通信使用当前 Windows 用户的命名管道，同一账户下的其他程序也可能调用。
+- 搜索词会发送给目标商城，提取的商品信息会返回发起请求的客户端。请避免在关键词里填写客户名称、内部项目代号或其他敏感信息。扩展不导出 Cookie、浏览器登录档案或密码。本机通信使用当前 Windows 用户的命名管道，同一账户下的其他程序也可能调用。
 - 登录提示是上次观察到的网页状态，页面结构变化可能造成误判。价格和库存以商家页面为准，询价类商品需核实计价单位、批量和规格。助手不加购、不下单、不支付。
 - CAD 下载依赖厂商支持的型号、格式和账户权限。发出下载请求后仍需核对实际文件及尺寸。参见 [嘉立创 FA 选型](references/jlcfa.md) 和 [技能说明](SKILL.md)。
 
@@ -55,7 +54,7 @@ node scripts/priority.mjs list
 node scripts/priority.mjs search "标准件" "直线轴承" --rank 1
 ```
 
-已有用户可解压新版本后运行 `Install.cmd`，在 Edge 重新加载原扩展，再运行 `Check.cmd`。使用 `Uninstall.cmd` 卸载本机组件，在 Edge 中手动移除扩展。个人优先级保存在 `%USERPROFILE%\.codex\parts-search\priorities.json`，自定义了 `CODEX_HOME` 时以该目录为准。升级和卸载保留这份配置。
+升级和卸载均保留个人渠道配置。操作步骤见[升级与卸载](docs/installation.md#升级与卸载)。
 
 ## 开发与发布
 
