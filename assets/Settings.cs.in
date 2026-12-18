@@ -1,0 +1,31 @@
+using System;
+using System.IO;
+using System.Diagnostics;
+using System.Text;
+class Settings {
+  static byte[] Read(Stream s,int size) {
+    var b=new byte[size];
+    for(int i=0;i<size;){int n=s.Read(b,i,size-i);if(n==0)throw new EndOfStreamException();i+=n;}
+    return b;
+  }
+  static int Main(string[] args) {
+    if(args.Length==0||args[0]!="chrome-extension://__EXTID__/")return 1;
+    try {
+      var input=Console.OpenStandardInput();var output=Console.OpenStandardOutput();
+      var n=BitConverter.ToInt32(Read(input,4),0);if(n<2||n>131072)return 2;
+      var b=Read(input,n);
+      var spec=new ProcessStartInfo(@"__NODE__", "\""+@"__SCRIPT__"+"\""){
+        UseShellExecute=false,CreateNoWindow=true,RedirectStandardInput=true,RedirectStandardOutput=true};
+      spec.EnvironmentVariables["CODEX_HOME"]=@"__HOME__";
+      using(var p=Process.Start(spec)){
+        p.StandardInput.BaseStream.Write(b,0,b.Length);p.StandardInput.Close();
+        var mem=new MemoryStream();p.StandardOutput.BaseStream.CopyTo(mem);
+        p.WaitForExit();
+        if(p.ExitCode!=0||mem.Length<2||mem.Length>524288)return 3;
+        var reply=mem.ToArray();output.Write(BitConverter.GetBytes(reply.Length),0,4);
+        output.Write(reply,0,reply.Length);output.Flush();
+      }
+      return 0;
+    }catch{return 4;}
+  }
+}

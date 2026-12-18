@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>材料选型助手 · 安装与使用</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f4;color:#18343c;font:16px/1.75 "Microsoft YaHei",sans-serif}main{max-width:960px;margin:32px auto;padding:0 18px}header,section{padding:30px 36px;border-radius:15px;margin:16px 0;background:white;border:1px solid #dce4e3}header{background:#102f39;color:white;position:relative;overflow:hidden}header p{max-width:75%;color:#cfdfdf}header small{color:#83e1c2;letter-spacing:2px}h1,h2,h3,p{margin:0 0 10px}h1{font-size:34px}h2{font-size:23px}h3{font-size:17px;margin-top:19px}p:last-child{margin:0}nav{display:flex;gap:20px;flex-wrap:wrap}a{color:#006c60;text-underline-offset:4px}nav a{color:#92e7ce}code,pre{background:#ebf4f2;color:#09574f;padding:3px 6px;border-radius:5px;font:15px/1.6 Consolas,monospace;overflow-wrap:anywhere}pre{white-space:pre-wrap;padding:14px}ol,ul{padding-left:22px;margin:10px 0}li{padding:4px 0}li::marker{color:#067563;font-weight:bold}aside{padding:14px 18px;background:#fff5dc;border-left:4px solid #de9b2e;border-radius:6px;margin:14px 0 0}table{border-collapse:collapse;width:100%}td,th{padding:10px 4px;border-bottom:1px solid #dfebea;text-align:left;vertical-align:top}th{width:25%;font-weight:600}footer{padding:12px;color:#496368;font-size:14px}svg{position:absolute;right:28px;top:28px;opacity:.8;width:130px}@media(max-width:640px){svg{display:none}header,section{padding:20px}header p{max-width:100%}h1{font-size:26px}main{margin:10px auto}}@media print{body{background:white;font-size:11pt}main{margin:auto}header,section{break-inside:avoid;padding:12px 18px}header,header p,header small{background:white;color:#18343c}nav,svg{display:none}}
+</style>
+<main><header><svg viewBox="0 0 128 128" fill="none" stroke="#71dac4" stroke-width="2"><g id="q"><path d="M61 9H14Q9 9 9 14V51H23V34L45 54H61Z M16 16H46V24H27L16 35Z"/></g><g transform="rotate(90 64 64)"><use href="#q"/></g><g transform="rotate(180 64 64)"><use href="#q"/></g><g transform="rotate(270 64 64)"><use href="#q"/></g><circle cx="64" cy="64" r="8"/></svg><small>WINDOWS　/　EDGE　/　CODEX　　统一版本 <b data-release>2.4.3</b></small><h1>材料选型助手</h1><p>在常用 Edge 中查找淘宝、天猫、京东、米思米中国、嘉立创 FA 和 1688 的材料与零件，按具体型号核价，按需获取嘉立创 FA 和米思米中国的官方 CAD 模型。</p><nav><a href="#priority">渠道排序</a><a href="#upgrade">已有旧版</a><a href="#install">新电脑安装</a><a href="#use">开始选型</a><a href="#fix">自检与卸载</a></nav></header>
+<section><h2>查看版本和登录状态</h2><p>打开扩展弹窗，点顶部版本号可查看技能版本、已安装 MCP 的握手版本和 Edge 当前加载的版本。三者完全相同时显示“版本一致”。升级后请新开 Codex 会话，让会话加载新的工具。遇到版本不符，请重新加载原扩展并运行 Check.cmd。</p><p>默认关闭自动检查，打开面板只显示上次结果。点击站名右侧的状态或 ↻ 只检查这一站。点“检查全部”才主动复查六站，同时最多打开两个后台页。勾选“自动查未确认项”后，打开面板仅检查未检查或未确认的站点。已登录、需登录、需验证均跳过。关闭面板后检查仍可继续。悬停查看判断依据、来源和时间。点站名打开官网自行登录或验证。1688 检查可在助手新建的后台首页展开买家菜单核对登录提示，不点击菜单项。面板随系统切换浅色和深色。绿色为已登录，橙色为需登录，红色为需验证，灰色为未检查或未确认，蓝色为检查中。上次结果可能已变化，重新加载扩展会清空检查记录。遇到跳转、无提示或提示冲突时请在官网确认。</p><p>状态保存在扩展运行内存，不提取或展示账号、密码、Cookie。点“保存顺序”通过当前用户的 cn.local.taobao_reader_settings 本机通信程序更新优先级文件，检测到版本冲突时请重读。检查登录无需添加 cookies 或全部网站权限。</p></section>
+<section id="priority"><h2>按品类设置渠道优先级</h2>
+<p>安装后点击 Edge 工具栏的“材料选型助手”，在“渠道优先级”里选择品类，勾选渠道并用箭头调整顺序，点击“保存顺序”。新建品类会复制当前品类的初始顺序。关闭面板前请保存。也可双击 <code>Priority.cmd</code> 打开本机窗口。在左上角选择品类，点击渠道名称后用“上移”和“下移”调整顺序。勾选参与搜索的渠道，点击“保存所有品类”。下次检索即读取新配置，无须重载扩展。</p>
+<ol><li>标准件的初始顺序为 <strong>JLC → MSM → TB → 1688 → JD</strong>，对应嘉立创 FA、米思米中国、淘宝及天猫、阿里巴巴 1688、京东。</li><li>输入新名称，如“电子 IT”，点击“新增品类”，再勾选渠道并排序。每类可选 1 至 5 个渠道。没有配置的品类按当次需求选站。</li><li>单次指令“这次只看京东”会临时覆盖顺序。常规选型在找到满足条件的商品后停止，要求全部比价时按范围逐站查完。</li></ol>
+<p>也可以直接对 Codex 说“把标准件的 MSM 调到第一，其他相对顺序不变”。在已安装的技能目录内也可运行以下命令。</p>
+<pre>node scripts/priority.mjs list
+node scripts/priority.mjs set "标准件" JLC MSM TB 1688 JD
+node scripts/priority.mjs check</pre>
+<p>用户配置保存在 <code>%USERPROFILE%\.codex\parts-search\priorities.json</code>。指定 CODEX_HOME 后以其为准。保存时会保留上次的 .bak 备份，升级与卸载均保留个人配置。安装包只带初始模板。</p></section>
+<section id="upgrade"><h2>从旧版升级</h2><p>已安装旧版的用户，完整解压新版并运行 Install.cmd。安装器仅升级能够核验的旧版，自动备份更新前的文件。新增淘宝、天猫、京东、1688 的首页权限，用于按需检查页面登录提示。如扩展曾从技能以外的旧目录加载且该目录没有同步更新，请在扩展管理中移除旧版，改用安装器打印的扩展目录。</p><p>如果本机技能已安装且原扩展目录已更新，只需打开 <code>edge://extensions/</code>，在原扩展卡片点“重新加载”，确认新增站点权限。名称应变为“材料选型助手 · 本机选型”，版本 <b data-release>2.4.3</b>。然后运行 <code>Check.cmd</code>。</p><aside>其他旧版用户先运行新版 Install.cmd。它会复用已有淘宝本机通信程序。若扩展仍是旧版，在 Edge 移除旧扩展后，按下方第 3 步加载安装器打印的目录。不要同时在多个配置文件加载同一个扩展。保留旧版本机服务目录。</aside></section>
+<section id="install"><h2>新电脑安装</h2><p>适用于 Windows 10 / 11 的当前用户。需要 Microsoft Edge、<a href="https://nodejs.org/zh-cn/download">Node.js 20 或更高版本</a>、可执行 <code>codex.exe mcp</code> 的 Codex 和 Windows 自带的 .NET Framework 编译器。建议使用受支持的 Node.js LTS 版本。安装依赖已随包提供，无须 npm 安装。</p>
+<ol><li><strong>完整解压</strong> 到短路径，例如 <code>D:\Tools</code>。打开解压后的 parts-search 文件夹。请使用可信来源的包，勿直接在压缩包内运行。</li>
+<li><strong>双击 Install.cmd</strong>。它会校验文件、安装技能、在本机编译通信程序、登记当前用户的 Edge 本机通信和 parts-search MCP。无需管理员权限。打印的扩展目录是下一步的选择目标。</li>
+<li><strong>在常用 Edge 打开</strong> <code>edge://extensions/</code>，打开“开发人员模式”，点“加载解压缩的扩展”，粘贴安装器打印的路径，选择含 manifest.json 的目录。全新安装的默认路径是
+<pre>%LOCALAPPDATA%\CodexTools\parts-search\assets\edge-extension</pre>
+确认权限后保持该目录不动。旧版本机服务复用模式下，以安装器输出的路径为准。</li>
+<li><strong>确认连接</strong>。在扩展菜单固定助手，看到 ON 后双击 <code>Check.cmd</code>。技能校验通过、MCP 已启用、本机通信正常、技能、MCP 和 Edge 三项均为 <b data-release>2.4.3</b> 即可。按需在普通窗口登录各站。ON 只表示扩展和本机服务相连。</li>
+<li><strong>新建 Codex 会话</strong>。若仍未出现技能或 MCP，完全退出再启动 Codex。保留解压目录以便日后自检或卸载。</li></ol></section>
+<section id="use"><h2>可以直接这样说</h2><p>各品类按已保存的渠道顺序搜索。可直接给出具体型号或硬性条件。京东商品图支持 AVIF，助手可从参数图核对输入电压、接口、端口数等信息。若明确指定其他平台，将按指定渠道查询。</p>
+<pre>用 $parts-search 在淘宝和京东各找一款 24 V 直流输入的 4–6 口千兆 PoE 交换机。核对输入电压、供电口数和上联口，给出具体型号和对应价格。</pre>
+<pre>在米思米中国搜索 HFS5-2020，核对 1000 mm 型号的规格与价格。保留商品链接和完整订货号，若能确认型号再下载对应的 STEP 模型。</pre><pre>只读已打开的 1688 页面。按 10 件和 100 件分别比较单价，确认起订量，不要新开页面。</pre>
+<pre>在嘉立创 FA 选欧标 2020 本色型材，长 1000 mm，壁厚 1.4 mm。核对含税与未税价，下载官方规格书和对应的 STEP 模型。</pre>
+<p>米思米支持搜索和商品详情，报价及参数取决于页面实际展示。米思米 CAD 需要扩展 2.3.0 及以上。先在常用 Edge 登录米思米中国，确认完整订货号，再指定 STEP 等格式。助手会在型号匹配时请求官网生成文件。具体格式和版本以官网为准，部分商品没有 CAD。若出现登录、协议或不确定的格式选项，需在保留的页面手动处理。型号显示延迟时会等待并复读当前页面，不自动重复生成。收到代表型号文件时须重新核对尺寸和追加工。<a href="https://www.misumi.com.cn/cmsweb/view/guide/5029/">米思米官方 CAD 下载说明</a>。嘉立创的系列图纸可覆盖多个型号。助手会核对型号及参数，单独报告官网规格书和 CAD 的取得状态。PDF 脚本使用独立的无界面 Edge 读取公开商品页。CAD 通过日常 Edge 的“下载模型”入口获取，可能需要登录、选择格式或确认保存。实际格式取决于产品。下载文件通常位于 Edge 设置的下载目录。</p>
+<aside>常规检索不占用鼠标键盘。助手优先复用匹配页面，必要时创建后台标签。登录、安全验证及模型弹窗可能需要本人操作。遇到验证先在对应标签完成并保留页面，再让 Codex 继续。</aside></section>
+<section id="fix"><h2>自检与卸载</h2><table>
+<tr><th>命令无法运行</th><td>在终端检查 <code>node -v</code>、<code>where.exe codex.exe</code> 和 <code>codex mcp --help</code>。确认安装目录在 PATH 后重新打开终端。企业策略阻止扩展或编译时请联系管理员。</td></tr>
+<tr><th>扩展显示 !</th><td>确认常用 Edge 窗口打开，点助手图标，再点击面板右上角的“点此重连”。仍未恢复就运行 Check.cmd，确认扩展 ID 为 <code>gjkgmpblobcjgkbgdihacdlipnkidcfp</code>。勿改动 manifest 的 key。</td></tr>
+<tr><th>查不到或价格为空</th><td>核对平台、查询词、型号及登录状态。等待动态页面加载，避免反复请求。展示价可能属于其他规格，1688 还需看起订量和阶梯价。</td></tr>
+<tr><th>同名配置冲突</th><td>安装器会停下。先核对已有 parts-search 配置及安装路径，保留已有数据。不要删除整个 Codex 配置文件。</td></tr>
+<tr><th>卸载</th><td>先在 Edge 移除本扩展，再从解压包运行 Uninstall.cmd 并按 Y。安装器移除匹配的 MCP 和自行注册的本机通信，将安装目录移入 parts-search-backups 并打印位置。复用的旧版服务和 taobao-search MCP 保留。若要恢复旧版，重新加载原 1.x 扩展备份。</td></tr>
+</table></section>
+<section><h2>数据与权限</h2><p>技能默认安装到 <code>%USERPROFILE%\.codex\skills\parts-search</code>，设置 CODEX_HOME 时以其为准。新装服务位于 <code>%LOCALAPPDATA%\CodexTools\parts-search</code>，仅登记当前用户的 <code>HKCU\Software\Microsoft\Edge\NativeMessagingHosts\cn.local.taobao_reader</code>。扩展使用 scripting 和 nativeMessaging 权限，并仅申请十三个商城首页、搜索或商品域名。</p>
+<p>本机通信使用当前账户的命名管道。同账户的本地程序也可能调用它。扩展不导出 Cookie、登录档案或密码。搜索词会发送至目标商城，所读商品字段会返回 Codex 会话。个人登录、验证码、订单及支付由本人处理。工具不加购、不下单。公开图片和图纸按需单独请求。</p>
+<p><a href="https://learn.microsoft.com/en-us/microsoft-edge/extensions/getting-started/extension-sideloading">微软扩展加载说明</a>　<a href="https://learn.microsoft.com/en-us/microsoft-edge/extensions/developer-guide/native-messaging">本机通信说明</a>　<a href="https://www.jlcfa.com/">嘉立创 FA 官网</a></p></section>
+<footer>PARTS SEARCH　/　<b data-release>2.4.3</b>　　安装包包含扩展源码、原生通信程序模板、MCP 及命令行工具、校验清单和第三方许可。</footer></main></html>

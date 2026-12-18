@@ -1,0 +1,56 @@
+using System;
+using System.IO;
+using System.IO.Pipes;
+using System.Security.AccessControl;
+using System.Security.Principal;
+using System.Threading;
+using System.Collections.Concurrent;
+using System.Text;
+
+class Reader {
+    static byte[] ReadExact(Stream s,int n) {
+        var b=new byte[n];
+        for(int i=0;i<n;){int r=s.Read(b,i,n-i); if(r==0)throw new EndOfStreamException(); i+=r;}
+        return b;
+    }
+    static byte[] ReadFrame(Stream s,int max) {
+        int n=BitConverter.ToInt32(ReadExact(s,4),0);
+        if(n<2||n>max)throw new InvalidDataException();
+        return ReadExact(s,n);
+    }
+    static void Send(Stream s, byte[] b) {
+        s.Write(BitConverter.GetBytes(b.Length),0,4);s.Write(b,0,b.Length);s.Flush();
+    }
+    static int Main(string[] args) {
+        if(args.Length==0 || args[0]!="chrome-extension://__EXTID__/")return 1;
+        var src=Console.OpenStandardInput();var dest=Console.OpenStandardOutput();
+        var inbox=new BlockingCollection<byte[]>(2);
+        var receiver=new Thread(delegate(){
+            try {while(true)inbox.Add(ReadFrame(src,524288));}catch{Environment.Exit(0);}
+        });
+        receiver.IsBackground=true;receiver.Start();
+        var security=new PipeSecurity();
+        security.SetAccessRuleProtection(true,false);
+        security.AddAccessRule(new PipeAccessRule(new SecurityIdentifier(WellKnownSidType.NetworkSid,null),PipeAccessRights.FullControl,AccessControlType.Deny));
+        security.AddAccessRule(new PipeAccessRule(WindowsIdentity.GetCurrent().User,PipeAccessRights.FullControl,AccessControlType.Allow));
+        try {
+          using(var server=new NamedPipeServerStream("__PIPE__",PipeDirection.InOut,1,PipeTransmissionMode.Byte,PipeOptions.None,8192,8192,security)){
+            Send(dest,Encoding.UTF8.GetBytes("{\"ready\":true}"));
+            while(true){
+                server.WaitForConnection();
+                using(var watchdog=new Timer(delegate(object o){Environment.Exit(2);},null,48000,Timeout.Infinite)){
+                  try {
+                    var request=ReadFrame(server,4096);
+                    Send(dest,request);
+                    byte[] answer;
+                    if(!inbox.TryTake(out answer,40000))return 2;
+                    Send(server,answer);server.WaitForPipeDrain();
+                  }catch(IOException){}catch(InvalidDataException){}
+                  finally {try{server.Disconnect();}catch(IOException){}}
+                }
+            }
+          }
+        }catch{return 3;}
+    }
+}
+

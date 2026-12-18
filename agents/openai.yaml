@@ -1,0 +1,4 @@
+interface:
+  display_name: "材料选型助手"
+  short_description: "按品类自定义嘉立创、米思米、淘宝、1688 和京东的检索顺序，核对型号及报价"
+  default_prompt: "用 $parts-search 帮我查找符合要求的材料，核对具体型号、技术参数和价格，附商品直达链接。"

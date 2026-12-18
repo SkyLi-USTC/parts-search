@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>材料选型助手</title><link rel="stylesheet" href="popup.css"></head>
+<body>
+<header><div class="brand"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7 16 2 28 7 16 13Z M4 13l12 6 12-6M4 19l12 6 12-6M4 25l12 6 12-6"/></svg><div><h1>材料选型助手</h1><button id="versions" title="查看版本详情">检查版本中</button></div></div><button id="connection" title="点击重新连接">连接中</button></header>
+<div id="versionInfo" hidden></div>
+<main>
+<section><div class="head"><h2>网站登录状态</h2><label class="auto" title="默认关闭。开启后只检查未检查或未确认的站点，跳过已登录、需登录和需验证的站点"><input id="auto" type="checkbox">自动查未确认项</label><button class="link" id="refresh" title="用各商城首页重新核对登录状态">↻ 检查全部</button></div>
+<div id="sites"></div>
+<div class="hint" id="last">正在读取上次结果…</div></section>
+<section class="routing"><div class="head"><h2>渠道优先级</h2><button class="link" id="add">＋ 新增品类</button></div>
+<div id="choose"><select id="category" aria-label="选择品类"></select><button class="secondary" id="remove">移除品类</button></div>
+<div id="new" hidden><input id="name" placeholder="输入品类名，如电子 IT" maxlength="40" aria-label="品类名"><button id="create" class="secondary">添加</button><button id="cancel" class="link">取消</button></div>
+<div id="rows"></div>
+<div class="bottom"><span id="note" role="status">正在读取本机配置…</span><button class="link" id="reset">重读</button><button class="primary" id="save" disabled>保存顺序</button></div>
+</section></main><script src="popup.js"></script></body></html>

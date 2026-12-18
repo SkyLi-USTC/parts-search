@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "材料选型助手 · 本机选型",
+  "version": "2.4.3",
+  "description": "查看商城登录提示、按品类配置渠道优先级、后台读取商品和参数，按需请求嘉立创及米思米官方模型。",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAuDWq4X4WxtzUS7rBwa8WAbCfFCjUFWqMAvAXxdAvUwmqgeYQEm/9okE+YKGgbdVbzDgT5MLOSmIsXQFl3FIOGsteBJ7c43tgxWPd9YTM/LwYmPD2R1ESa9Fm5F7iwC6Pw/n0lXP9qVPRpxLoWAjYtT6vgqTnIVXdTTeom+QVyjXq1zjwtw4HoO83XjHzMSXT7/B5FrM6e9LJxDLy6E+ljN/aCEPitdgy8mhKfLZ4x6ejkJ+dzIkA3KywQUwch8U/33dARa1aV9HuSWAxFyvuU+egdogkx5jg5NPPmhocUecmNR+lIN1NXbxlt2cvjVCaAmIs7on29RKlFa4Z8wB61QIDAQAB",
+  "permissions": [
+    "scripting",
+    "nativeMessaging"
+  ],
+  "host_permissions": [
+    "https://s.taobao.com/*",
+    "https://item.taobao.com/*",
+    "https://detail.tmall.com/*",
+    "https://search.jd.com/*",
+    "https://item.jd.com/*",
+    "https://www.jlcfa.com/*",
+    "https://s.1688.com/*",
+    "https://detail.1688.com/*",
+    "https://www.misumi.com.cn/*",
+    "https://www.taobao.com/*",
+    "https://www.tmall.com/*",
+    "https://www.1688.com/*",
+    "https://www.jd.com/*"
+  ],
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "action": {
+    "default_title": "材料选型助手 · 登录状态与渠道排序",
+    "default_popup": "popup.html"
+  }
+}

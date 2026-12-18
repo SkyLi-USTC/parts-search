@@ -1,0 +1,54 @@
+*{box-sizing:border-box}
+:root{
+ color-scheme:light dark;
+ --bg:#fff;--fg:#242424;--muted:#616161;--border:#e0e0e0;--line:#ededed;
+ --hover:#f3f3f3;--field:#c7c7c7;--accent:#005fb8;--button:#0067c0;--signed:#107c41;--guest:#985400;--alert:#bc2525;
+}
+@media(prefers-color-scheme:dark){
+ :root{--bg:#292929;--fg:#f5f5f5;--muted:#c7c7c7;--border:#484848;--line:#3c3c3c;--hover:#393939;--field:#707070;--accent:#86c5ff;--button:#126bbb;--signed:#76d897;--guest:#f5bb64;--alert:#ff9999}
+}
+body{width:440px;margin:0;background:var(--bg);color:var(--fg);font:13px/1.42 "Segoe UI","Microsoft YaHei UI",sans-serif}
+button,select,input{font:inherit;color:inherit}
+button,a{border-radius:4px}
+button{border:0;background:none;cursor:pointer;padding:4px 7px}
+button:hover:not(:disabled),a:hover{background:var(--hover)}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+button:disabled{cursor:default}
+button:disabled:not(.state){color:var(--muted);opacity:.55}
+header,.brand,.head,.bottom,#choose,#new,.site,.row,.auto,.row label,.state{display:flex;align-items:center}
+header,.head{justify-content:space-between}
+header{padding:11px 16px;border-bottom:1px solid var(--border)}
+.brand{gap:11px}.brand svg{width:24px;height:24px;color:var(--muted)}
+h1,h2{margin:0;font-weight:600}h1{font-size:15px}h2{font-size:14px}
+#versions{color:var(--muted);font-size:12px;padding:0 2px;margin-left:-2px}
+#connection{font-size:12px;color:var(--accent)}#connection.on{color:var(--muted)}
+#connection.on::before,.dot{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--signed);margin-right:6px;vertical-align:1px}
+#versionInfo{background:var(--hover);padding:7px 16px;font-size:12px}
+section{padding:11px 16px}.routing{border-top:1px solid var(--border)}
+.link{color:var(--accent);font-size:12px}.head>.link{margin-right:-6px}
+.auto{gap:5px;font-size:12px;cursor:pointer}input[type=checkbox]{margin:0;width:14px;height:14px;accent-color:var(--button)}
+#sites{display:grid;grid-template-columns:1fr 1fr;column-gap:24px;margin:4px 0 7px}
+.site{gap:3px;min-height:34px;justify-content:space-between;border-bottom:1px solid var(--line)}
+.site a{color:var(--fg);text-decoration:none;padding:4px;margin-left:-4px;font-weight:500}
+.site a::after{content:"↗";font-size:12px;margin-left:5px;color:var(--muted)}
+.state{font-size:12px;color:var(--muted);padding:4px;margin-right:-4px}
+.dot{background:currentColor}
+.state::after{content:"↻";font:15px/1 "Segoe UI Symbol",sans-serif;color:var(--muted);margin-left:5px}
+.state:disabled::after{opacity:.35}
+.state:hover:not(:disabled)::after{color:var(--accent)}
+.signed{color:var(--signed)}.guest{color:var(--guest)}.verify,#versions.warn,#note.err{color:var(--alert)}
+.pending{color:var(--accent)}
+.hint,#note{font-size:12px;color:var(--muted)}#last{min-height:17px}
+#choose,#new{gap:8px;margin:8px 0 5px}
+#category,#name,.secondary{background:var(--bg);border:1px solid var(--field);padding:4px 10px;border-radius:4px;height:31px}
+#category,#name{flex:1;min-width:0}.secondary{font-size:12px}
+.row{height:36px;border-bottom:1px solid var(--line);gap:8px}
+.rank{width:18px;text-align:center;color:var(--muted);font-variant-numeric:tabular-nums}
+.row label{flex:1;gap:10px;cursor:pointer}.code{width:36px;font:12px Consolas,monospace;color:var(--muted)}
+.row.off{color:var(--muted)}.arrow{width:30px;height:28px;padding:0;font-size:17px}.arrow:disabled{opacity:.32}
+.bottom{gap:10px;padding-top:12px}#note{flex:1;overflow-wrap:anywhere}
+.primary,.primary:hover:not(:disabled){background:var(--button);color:white;padding:6px 15px}
+.primary:hover:not(:disabled){filter:brightness(.93)}.primary:disabled:not(.state){background:var(--hover);color:var(--muted);opacity:1}
+#rows:empty:after{content:"添加品类后，可在这里选择渠道。";display:block;color:var(--muted);padding:20px 0;text-align:center}
+[hidden]{display:none!important}
+@media(forced-colors:active){.dot,#connection.on::before{border:1px solid currentColor}button{border:1px solid ButtonText}}
